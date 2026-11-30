@@ -14,7 +14,9 @@
     <meta property="og:image" content="https://davcrown.github.io/docs/assets/spurs2-hackathon.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -44,7 +46,7 @@
             </div>
         </div>
         <div class="viz hero-photo">
-            <img src="docs/assets/spurs2-hackathon.jpg" alt="David Coronado and a teammate working at laptops during the Spurs² Hackathon">
+            <img src="docs/assets/spurs2-hackathon.jpg" width="1680" height="1120" alt="David Coronado and a teammate working at laptops during the Spurs² Hackathon">
         </div>
     </header>
 
@@ -53,7 +55,7 @@
         <!-- PROBLEM -->
         <header class="stats-divider" id="problem">
             <div class="main-container">
-                <h3>The Problem</h3>
+                <h2>The Problem</h2>
             </div>
         </header>
 
@@ -86,7 +88,7 @@
         <!-- WHAT WE BUILT -->
         <header class="stats-divider" id="built">
             <div class="main-container">
-                <h3>What We Built</h3>
+                <h2>What We Built</h2>
             </div>
         </header>
 
@@ -97,35 +99,35 @@
         </section>
 
         <figure class="shot funnel-figure">
-            <a href="docs/assets/spurs2/funnel.png" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/spurs2/funnel.png" alt="From fine print to primitives: 109 sources read (9 agreements, 72 public rules, 28 organiser questions) become about 330 requirements, which reduce to 15 observed types plus 4 clip facts (61 fields, plus 22 post details and 73 records). One rules engine with 8 rule sheets and 183 rules (24 clauses it can't check go to review) produces 910 answers: 130 clips across 7 rule sheets, 193 yes, 274 review, 426 no."></a>
+            <a href="docs/assets/spurs2/funnel.png" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/spurs2/funnel.png" width="1691" height="520" alt="From fine print to primitives: 109 sources read (9 agreements, 72 public rules, 28 organiser questions) become about 330 requirements, which reduce to 15 observed types plus 4 clip facts (61 fields, plus 22 post details and 73 records). One rules engine with 8 rule sheets and 183 rules (24 clauses it can't check go to review) produces 910 answers: 130 clips across 7 rule sheets, 193 yes, 274 review, 426 no."></a>
             <figcaption>From fine print to primitives: every source funnels into a small set of facts, one rules engine, and a verdict for every clip and rule sheet (click to enlarge)</figcaption>
         </figure>
 
         <section class="data-block conclusion-grid">
             <div class="conclusion-card">
                 <div class="icon-header" style="color: var(--accent);">01</div>
-                <h4>Facts, Not Verdicts</h4>
+                <h3>Facts, Not Verdicts</h3>
                 <p>TwelveLabs' Pegasus model reports what it sees (players read off shirts, brands and how prominent they are, minors, scene types), each with its own evidence and certainty. The rules engine makes the decisions. Over 27 runs on 133 assets, we compared the output with hand labels, reviewed every miss, and rewrote the instructions. The model's main failure was inventing brands, so nothing partner-specific is sent to it; partners are matched in the engine.</p>
             </div>
             <div class="conclusion-card">
                 <div class="icon-header" style="color: var(--nba-blue);">02</div>
-                <h4>Nothing Dropped</h4>
+                <h3>Nothing Dropped</h3>
                 <p>The 24 clauses the engine can't check automatically go to <strong>review</strong>, never silently pass. When a new partner signs, their agreement is translated into rules, checked, approved, and run against every stored clip, without re-watching anything.</p>
             </div>
             <div class="conclusion-card">
                 <div class="icon-header">03</div>
-                <h4>Fix, Don't Delete</h4>
+                <h3>Fix, Don't Delete</h3>
                 <p>When a rule fails, the engine names what in the frame caused it, blurs or covers it on a copy, and reruns the copy against every rule sheet. The original stays untouched, and only a pass counts as a fix.</p>
             </div>
         </section>
 
         <section class="before-after">
             <figure class="shot">
-                <a href="docs/assets/spurs2/remediation-before.jpg" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/spurs2/remediation-before.jpg" alt="Before: a goalkeeper's warm-up top showing the Betano betting logo"></a>
+                <a href="docs/assets/spurs2/remediation-before.jpg" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/spurs2/remediation-before.jpg" width="1680" height="1119" alt="Before: a goalkeeper's warm-up top showing the Betano betting logo"></a>
                 <figcaption><span class="ba-label">Before</span> Betano, a betting brand, on the keeper's top</figcaption>
             </figure>
             <figure class="shot">
-                <a href="docs/assets/spurs2/remediation-after.jpg" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/spurs2/remediation-after.jpg" alt="After: the same photo with the Betano logo removed"></a>
+                <a href="docs/assets/spurs2/remediation-after.jpg" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/spurs2/remediation-after.jpg" width="1680" height="1119" alt="After: the same photo with the Betano logo removed"></a>
                 <figcaption><span class="ba-label after">After</span> The logo removed on a copy, then rechecked</figcaption>
             </figure>
         </section>
@@ -150,7 +152,7 @@
         <!-- MY CONTRIBUTION -->
         <header class="stats-divider" id="scoreplay">
             <div class="main-container">
-                <h3>My Contribution: The ScorePlay Integration</h3>
+                <h2>My Contribution: The ScorePlay Integration</h2>
             </div>
         </header>
 
@@ -167,9 +169,9 @@
         <section class="data-block conclusion-grid">
             <div class="conclusion-card">
                 <div class="icon-header" style="color: var(--accent);">01</div>
-                <h4>Clearance Tags</h4>
+                <h3>Clearance Tags</h3>
                 <figure class="shot">
-                    <a href="docs/assets/spurs2/clearance-tags.jpg" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/spurs2/clearance-tags.jpg" alt="A walk-out photo in ScorePlay with clearance tags: premier_league block, nike block, youtube pass, test_partner_distribution_terms block"></a>
+                    <a href="docs/assets/spurs2/clearance-tags.jpg" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/spurs2/clearance-tags.jpg" width="1400" height="723" alt="A walk-out photo in ScorePlay with clearance tags: premier_league block, nike block, youtube pass, test_partner_distribution_terms block"></a>
                     <figcaption>A walk-out photo with its clearance tags in ScorePlay (click to enlarge)</figcaption>
                 </figure>
                 <p>One tag per rule sheet on every clip, <code>&lt;sheet&gt;_pass</code>, <code>_review</code>, or <code>_block</code>, under a single Clearance group. A walk-out can carry <code>youtube_pass</code> alongside <code>nike_block</code>.</p>
@@ -181,9 +183,9 @@
             </div>
             <div class="conclusion-card">
                 <div class="icon-header" style="color: var(--nba-blue);">02</div>
-                <h4>Timecoded Evidence Logs</h4>
+                <h3>Timecoded Evidence Logs</h3>
                 <figure class="shot">
-                    <a href="docs/assets/spurs2/evidence-logs.jpg" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/spurs2/evidence-logs.jpg" alt="ScorePlay's video Logs panel showing two timecoded evidence logs, one flagging Methodist HEALTHCARE on the perimeter boards"></a>
+                    <a href="docs/assets/spurs2/evidence-logs.jpg" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/spurs2/evidence-logs.jpg" width="1400" height="713" alt="ScorePlay's video Logs panel showing two timecoded evidence logs, one flagging Methodist HEALTHCARE on the perimeter boards"></a>
                     <figcaption>Evidence logs on a video's timeline (click to enlarge)</figcaption>
                 </figure>
                 <p>For videos, one log for each rule that fired or couldn't be decided, placed on the clip's timeline from TwelveLabs' segment evidence: the rule, then <strong>what was seen</strong>.</p>
@@ -195,7 +197,7 @@
             </div>
             <div class="conclusion-card">
                 <div class="icon-header">03</div>
-                <h4>Contract Parser</h4>
+                <h3>Contract Parser</h3>
                 <p>Before the write-back, I built a parser that turns a sponsor or media-rights agreement (PDF, DOCX, or text) into a JSON rulebook of machine-checkable <strong>WHEN / THEN / BECAUSE</strong> rules, each tied to its source clause.</p>
                 <ul class="stats-list">
                     <li>Uses Claude tool use, with a deterministic regex fallback.</li>
@@ -207,11 +209,11 @@
 
         <section class="data-block split gate-block">
             <div class="gate-visual">
-                <div class="gate-number" aria-label="71 clips, then 0, then 1">
+                <div class="gate-number" role="img" aria-label="71 clips, then 0, then 1">
                     <span>71</span><i>&rarr;</i><span>0</span><i>&rarr;</i><span class="hl">1</span>
                 </div>
                 <figure class="shot">
-                    <a href="docs/assets/spurs2/partner-view.jpg" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/spurs2/partner-view.jpg" alt="A photo in ScorePlay tagged test_partner_distribution_terms pass, which makes it visible to that partner"></a>
+                    <a href="docs/assets/spurs2/partner-view.jpg" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/spurs2/partner-view.jpg" width="1400" height="886" alt="A photo in ScorePlay tagged test_partner_distribution_terms pass, which makes it visible to that partner"></a>
                     <figcaption>A photo cleared for the test partner, so it shows in their library</figcaption>
                 </figure>
             </div>

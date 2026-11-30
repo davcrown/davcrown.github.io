@@ -9,12 +9,13 @@ document.querySelectorAll('.lazy-embed').forEach(function (embed) {
         frame.src = embed.dataset.src;
         frame.title = embed.dataset.title;
         frame.loading = 'lazy';
+        var preview = embed.querySelector('.embed-preview');
         frame.addEventListener('load', function () {
-            loading.hidden = true;
+            if (loading) loading.hidden = true;
             embed.classList.add('is-loaded');
         });
-        embed.querySelector('.embed-preview').hidden = true;
-        loading.hidden = false;
+        if (preview) preview.hidden = true;
+        if (loading) loading.hidden = false;
         embed.classList.add('is-live');
         embed.appendChild(frame);
     });

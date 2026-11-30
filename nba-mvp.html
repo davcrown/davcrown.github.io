@@ -11,10 +11,12 @@
     <meta property="og:title" content="NBA MVP Synthesis | David Coronado">
     <meta property="og:description" content="An analysis of NBA player performances and MVP voting patterns from 1956 to 2025, by David Coronado.">
     <meta property="og:url" content="https://davcrown.github.io/nba-mvp.html">
-    <meta property="og:image" content="https://davcrown.github.io/docs/assets/brunorouby-yahoosports-mvp.jpg">
+    <meta property="og:image" content="https://davcrown.github.io/docs/assets/gapmvp.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -30,46 +32,48 @@
         </div>
     </nav>
 
-    <header class="galaxy-hero split">
+    <header class="galaxy-hero split portfolio-hero">
         <div class="main-container">
-            <h1>SYNTHESIZING THE MVP:</h1>
+            <span class="category-tag light">Data Visualization Study</span>
+            <h1>SYNTHESIZING THE MVP</h1>
             <h2>AN ANALYSIS OF NBA PLAYER PERFORMANCES AND VOTING PATTERNS</h2>
         </div>
-        <div class="viz">
-            <img src="docs/assets/brunorouby-yahoosports-mvp.jpg" alt="Bruno Rouby - Yahoo Sports MVP Collage" style="max-width: 100%; padding: 20px;">
-        </div>
+        <figure class="viz hero-collage">
+            <img src="docs/assets/brunorouby-yahoosports-mvp.jpg" width="1692" height="846" alt="Illustrated collage of NBA MVP winners">
+            <figcaption class="hero-credit">Illustration: Bruno Rouby / Yahoo Sports</figcaption>
+        </figure>
     </header>
 
     <main class="main-container">
 
         <section class="intro-block">
-                <p>
-                    Synthesizing the modern MVP requires analyzing performance metrics against increasing voter standards. While points per game (PPG) remain a basic requirement, true MVP synthesis in the modern game relies on combining advanced efficiency ratings like Player Efficiency Rating (PER) and Win Shares with traditional statistics.
-                </p>
-                <p>
-                    In this study, we break down historical voting data from 1956-2025 to identify the Optimal MVP Profile. We analyze how factors like points per game, player durability (Games Played), and advanced metrics (PER, WS/48) are reflected in the selection process. It is  important to note that from 1956-1980, players voted for the MVP and were not allowed to vote for their teammates. After that, the voting process changed to a panel of sportswriters and broadcasters, which has influenced the criteria for selection. By synthesizing these data points, we set out to predict the 2026 MVP, understand how the evolving landscape of basketball has shaped the award's criteria, and then check our call against the final vote.
-                </p>
+            <p>
+                Synthesizing the modern MVP requires analyzing performance metrics against increasing voter standards. While points per game (PPG) remain a basic requirement, true MVP synthesis in the modern game relies on combining advanced efficiency ratings like Player Efficiency Rating (PER) and Win Shares with traditional statistics.
+            </p>
+            <p>
+                In this study, we break down historical voting data from 1956&ndash;2025 to identify the Optimal MVP Profile. We analyze how factors like points per game, player durability (Games Played), and advanced metrics (PER, WS/48) are reflected in the selection process. It is important to note that from 1956&ndash;1980, players voted for the MVP and were not allowed to vote for their teammates. After that, the voting process changed to a panel of sportswriters and broadcasters, which has influenced the criteria for selection. By synthesizing these data points, we set out to predict the 2026 MVP, understand how the evolving landscape of basketball has shaped the award's criteria, and then check our call against the final vote.
+            </p>
         </section>
 
         <header class="stats-divider" id="context">
             <div class="main-container">
-                <h3>Historical Context & The Evolution of Greatness</h3>
+                <h2>Historical Context &amp; The Evolution of Greatness</h2>
             </div>
         </header>
 
         <section class="data-block centered">
-            <header class="section-header">          
+            <header class="section-header">
                 <h2>The Gap: MVP Voting Shares vs. Trophies Won</h2>
             </header>
 
             <div class="viz">
-                <img loading="lazy" decoding="async" src="docs/assets/gapmvp.png" alt="MVP Voting Shares Against Awards Won">
-                <p class="caption">Career MVP Award Shares (Gray) vs. Actual MVPs Won (Gold) | Data: 1956-2025</p>
+                <img loading="lazy" decoding="async" src="docs/assets/gapmvp.png" width="1442" height="856" alt="Career MVP vote shares compared with MVP awards won, by player">
+                <p class="caption">Career MVP Award Shares (Gray) vs. Actual MVPs Won (Gold) | Data: 1956&ndash;2025</p>
             </div>
 
             <div class="text-explanation">
                 <p>
-                    This visualization highlights the discrepancy between consistent elite performance (Voting Shares) and recognized success (Awards Won). 
+                    This visualization highlights the discrepancy between consistent elite performance (Voting Shares) and recognized success (Awards Won).
                 </p>
                 <p>
                     Notice the significant gray tails for players like Jerry West or Chris Paul, elite candidates who maintained MVP-level production for a decade without the award to show for it. One can easily see how the voting process, influenced by narratives and team success, has historically favored certain players while overlooking others who were consistently excellent but never quite the best in a given season.
@@ -79,16 +83,16 @@
 
         <section class="data-block split">
             <div class="viz">
-                <img loading="lazy" decoding="async" src="docs/assets/65games.png" alt="MVP Games Played Trend">
+                <img loading="lazy" decoding="async" src="docs/assets/65games.png" width="1470" height="855" alt="Games played by MVP winners over time">
                 <p class="caption">Games Played by MVP Winners Over Time.</p>
             </div>
             <div class="text-explanation">
                 <h3>The 65-Game Requirement</h3>
                 <p>
-                    While historical greats (1965-1995) almost exclusively stayed well above the 65-game mark, the modern era shows a jagged descent. This showcases the changing ideas surrounding player health and the increasing prevalence of load management strategies. 
+                    While historical greats (1965&ndash;1995) almost exclusively stayed well above the 65-game mark, the modern era shows a jagged descent. This showcases the changing ideas surrounding player health and the increasing prevalence of load management strategies.
                 </p>
                 <p>
-                    It appears that the new 65 game requirement for awards was in fact necessary. As teams increasingly focus on keeping players healthy for the playoffs, fans and voters see less and less of them making their candidacy less concrete in the regular season than in the past. This also showcases the constantly changing standards for what it takes to be a great player. Even when competing for a championship, a player should be able to maintain that high level performance for both the regular season and playoffs.
+                    It appears that the new 65-game requirement for awards was in fact necessary. As teams increasingly focus on keeping players healthy for the playoffs, fans and voters see less and less of them, making their candidacy less concrete in the regular season than in the past. This also showcases the constantly changing standards for what it takes to be a great player. Even when competing for a championship, a player should be able to maintain that high level performance for both the regular season and playoffs.
                 </p>
             </div>
         </section>
@@ -98,47 +102,46 @@
                 <h2>The Geographic Distribution of Excellence</h2>
             </header>
             <div class="text-explanation">
-                <p>We analyze the geographic distribution of MVP performance. For over 60 years, the MVP award was largely a domestic affair. The clustering near major metropolitan areas illustrates how proximity to top-tier scouting and elite high school programs served as the traditional gateway to the MVP trophy. 
-                   With Shai Gilgeous-Alexander's 2026 win, international players have now won eight consecutive MVP awards (2019&ndash;2026). This map represents a fundamental shift in the growth of basketball on an international scale.</p>
+                <p>
+                    We analyze the geographic distribution of MVP performance. For over 60 years, the MVP award was largely a domestic affair. The clustering near major metropolitan areas illustrates how proximity to top-tier scouting and elite high school programs served as the traditional gateway to the MVP trophy.
+                    With Shai Gilgeous-Alexander's 2026 win, international players have now won eight consecutive MVP awards (2019&ndash;2026). This map represents a fundamental shift in the growth of basketball on an international scale.
+                </p>
             </div>
             <div class="viz dual-maps">
-                <img loading="lazy" decoding="async" src="docs/assets/USAMAP.png" alt="Map 1 - Candidate Team Seeding">
-                <img loading="lazy" decoding="async" src="docs/assets/worldmap.png" alt="Map 2 - Defensive Contribution">
+                <img loading="lazy" decoding="async" src="docs/assets/USAMAP.png" width="1847" height="902" alt="US map of NBA MVP candidates' birthplaces and their career MVP vote shares">
+                <img loading="lazy" decoding="async" src="docs/assets/worldmap.png" width="1903" height="897" alt="World map of NBA MVP candidates' birthplaces and their career MVP vote shares">
                 <p class="caption">Geographic Distribution of MVP Performance Success</p>
             </div>
         </section>
 
         <header class="stats-divider" id="synthesis">
             <div class="main-container">
-                <h3>The Synthesis: Predictive Modeling & Benchmarking</h3>
+                <h2>The Synthesis: Predictive Modeling &amp; Benchmarking</h2>
             </div>
         </header>
 
-       <section class="data-block split-reversed">
-    <div class="viz">
-        <img loading="lazy" decoding="async" src="docs/assets/scatterplot.png" alt="Scatterplot of PPG vs TS% with MVP Winner Averages">
-        <p class="caption">Past MVPS vs. The Historical MVP Mean (PPG: ~26.4 | TS%: ~60.1%)</p>
-    </div>
+        <section class="data-block split-reversed">
+            <div class="viz">
+                <img loading="lazy" decoding="async" src="docs/assets/scatterplot.png" width="659" height="407" alt="Scatterplot of PPG vs TS% with MVP winner averages">
+                <p class="caption">Past MVPs vs. The Historical MVP Mean (PPG: ~26.4 | TS%: ~60.1%)</p>
+            </div>
 
-    <div class="text-explanation">
-        <header class="section-header">
-            <span class="category-tag">Historical Benchmarking</span>
-            <h2>The MVP Standard: Efficiency vs. Scoring Influence</h2>
-        </header>
-        
-        <p>
-            This scatterplot maps all MVP Winners against the <strong>Historical MVP Baseline</strong>. The intersecting lines here represent the mean performance of every MVP winner from 1956 to 2025. 
-        </p>
-        <p>
-            <strong>The Winner's Circle:</strong> The top-right quadrant represents players who outperformed the "Average MVP" in both scoring volume and efficiency. This Elite-of-the-Elite zone is where we expected the 2025-26 MVP to emerge.
-        </p>
-        <p>
-            By scaling bubble size to <strong>PER (Player Efficiency Rating)</strong>, we can see which candidates aren't just meeting the historical PPG/TS% requirements, but are doing so while maintaining the PER dominance (Avg: ~28.0) which is an all in one metric used to evaluate the success of a player's season. Considering that many of these bubbles are quite similar sizes, it shows the value of a metric like PER in distinguishing between candidates who are close in traditional stats but may have different levels of overall impact on the game.
-        </p>
-    </div>
-</section>
-
-        
+            <div class="text-explanation">
+                <header class="section-header">
+                    <span class="category-tag">Historical Benchmarking</span>
+                    <h2>The MVP Standard: Efficiency vs. Scoring Influence</h2>
+                </header>
+                <p>
+                    This scatterplot maps all MVP Winners against the <strong>Historical MVP Baseline</strong>. The intersecting lines here represent the mean performance of every MVP winner from 1956 to 2025.
+                </p>
+                <p>
+                    <strong>The Winner's Circle:</strong> The top-right quadrant represents players who outperformed the "Average MVP" in both scoring volume and efficiency. This Elite-of-the-Elite zone is where we expected the 2025&ndash;26 MVP to emerge.
+                </p>
+                <p>
+                    By scaling bubble size to <strong>PER (Player Efficiency Rating)</strong>, we can see which candidates aren't just meeting the historical PPG/TS% requirements, but are doing so while maintaining the PER dominance (Avg: ~28.0) which is an all-in-one metric used to evaluate the success of a player's season. Considering that many of these bubbles are quite similar sizes, it shows the value of a metric like PER in distinguishing between candidates who are close in traditional stats but may have different levels of overall impact on the game.
+                </p>
+            </div>
+        </section>
 
         <section class="data-block-grid">
             <header class="section-header full-width">
@@ -148,7 +151,7 @@
 
             <div class="grid-item">
                 <div class="viz">
-                    <img loading="lazy" decoding="async" src="docs/assets/PPGEFFECT.png" alt="Impact of Points Per Game on MVP Race">
+                    <img loading="lazy" decoding="async" src="docs/assets/PPGEFFECT.png" width="1307" height="768" alt="Regression of MVP vote share on points per game">
                 </div>
                 <div class="text-explanation min-height">
                     <h3>Scoring Volume (PPG)</h3>
@@ -160,7 +163,7 @@
 
             <div class="grid-item">
                 <div class="viz">
-                    <img loading="lazy" decoding="async" src="docs/assets/wsregressionplot.png" alt="Impact of Winshares on MVP Race">
+                    <img loading="lazy" decoding="async" src="docs/assets/wsregressionplot.png" width="659" height="407" alt="Regression of MVP vote share on win shares">
                 </div>
                 <div class="text-explanation min-height">
                     <h3>Advanced Impact (Win Shares)</h3>
@@ -173,13 +176,13 @@
 
         <section class="data-block-grid">
             <header class="section-header full-width">
-                <span class="category-tag">2025-26 Season Recap</span>
+                <span class="category-tag">2025&ndash;26 Season Recap</span>
                 <h2>Kia MVP Ladder: How the Race Played Out</h2>
             </header>
 
             <div class="grid-item">
                 <div class="viz no-border">
-                    <picture><source srcset="docs/assets/mvp_faces_tracker.webp" type="image/webp"><img loading="lazy" decoding="async" src="docs/assets/mvp_faces_tracker.gif" alt="Animated MVP Ladder Tracker 2025-26"></picture>
+                    <img loading="lazy" decoding="async" src="docs/assets/mvp_faces_tracker.webp" width="720" height="480" alt="Animated MVP ladder tracker for the 2025&ndash;26 season">
                 </div>
             </div>
 
@@ -202,56 +205,63 @@
         </section>
 
         <header class="stats-divider" id="formula">
-    <div class="main-container">
-        <h3>Final Synthesis: Did the Formula Hold?</h3>
-    </div>
-</header>
+            <div class="main-container">
+                <h2>Final Synthesis: Did the Formula Hold?</h2>
+            </div>
+        </header>
 
-<section class="data-block conclusion-grid">
-    <div class="conclusion-card">
-        <div class="icon-header" style="color: var(--accent);">01</div>
-        <h4>The Mathematical Archetype</h4>
-        <p>
-            The Optimal MVP Profile is no longer just a high-volume scorer. Our regression models prove that <strong>Win Shares</strong> and <strong>PER</strong> have overtaken raw PPG as the primary predictors of voting success. SGA fit the archetype in 2026: 31.1 points per game on 66.5% true shooting with a 30.8 PER, all above the historical MVP averages (~26.4 PPG, ~60.1% TS, ~28.0 PER), plus 15.2 win shares.
-        </p>
-    </div>
+        <section class="data-block conclusion-grid">
+            <div class="conclusion-card">
+                <div class="icon-header" style="color: var(--accent);">01</div>
+                <h3>The Mathematical Archetype</h3>
+                <p>
+                    The Optimal MVP Profile is no longer just a high-volume scorer. Our regression models suggest that <strong>Win Shares</strong> and <strong>PER</strong> have overtaken raw PPG as the primary predictors of voting success. SGA fit the archetype in 2026: 31.1 points per game on 66.5% true shooting with a 30.8 PER, all above the historical MVP averages (~26.4 PPG, ~60.1% TS, ~28.0 PER), plus 15.2 win shares.
+                </p>
+            </div>
 
-    <div class="conclusion-card">
-        <div class="icon-header" style="color: var(--nba-blue);">02</div>
-        <h4>The Availability Premium</h4>
-        <p>
-            With the strict 65-game threshold, durability has become a binary gatekeeper. Players who can maintain elite performance while navigating the modern load management landscape will have a significant edge. The MVP is now as much about availability as it is about ability, and SGA cleared the threshold with 68 games played.
-        </p>
-    </div>
+            <div class="conclusion-card">
+                <div class="icon-header" style="color: var(--nba-blue);">02</div>
+                <h3>The Availability Premium</h3>
+                <p>
+                    With the strict 65-game threshold, durability has become a binary gatekeeper. Players who can maintain elite performance while navigating the modern load management landscape will have a significant edge. The MVP is now as much about availability as it is about ability, and SGA cleared the threshold with 68 games played.
+                </p>
+            </div>
 
-    <div class="conclusion-card">
-        <div class="icon-header">03</div>
-        <h4>The Global Identity</h4>
-        <p>
-            By mapping birthplaces against career shares, we see that the NBA's elite talent pool is now truly borderless. SGA's win extended the run of international MVPs to eight straight, and as the NBA continues to grow, the trophy will increasingly reflect a global standard of excellence.
-        </p>
-    </div>
-</section>
-
-<section class="final-statement">
-    <div class="main-container">
-        <p>
-            The 2025-26 race showed that the synthesis of the MVP has never been more complex. The convergence of advanced metrics, durability requirements, and global talent has created a new paradigm for greatness. 
-        </p>
-    </div>
-</section>
+            <div class="conclusion-card">
+                <div class="icon-header">03</div>
+                <h3>The Global Identity</h3>
+                <p>
+                    By mapping birthplaces against career shares, we see that the NBA's elite talent pool is now truly borderless. SGA's win extended the run of international MVPs to eight straight, and as the NBA continues to grow, the trophy will increasingly reflect a global standard of excellence.
+                </p>
+            </div>
+        </section>
 
         <section class="data-block bio-section">
             <div class="viz bio-pic">
-                <img loading="lazy" decoding="async" src="docs/assets/headshot.jpg" alt="David Coronado - Rice University Statistics">
+                <img loading="lazy" decoding="async" src="docs/assets/headshot.jpg" width="900" height="900" alt="David Coronado headshot">
             </div>
             <div class="text-explanation bio-text">
-                <p><strong>David Coronado</strong> is a Statistics and Sport Analytics student at Rice University with a special interest in sports analytics and performance optimization. </p>
-                <p>He built this project to explore data synthesis and predictive modeling. You can follow <a href="https://github.com/davcrown">this study and others on his profile page</a>, or see his full <a href="index.html">portfolio</a>.</p>
+                <p><strong>David Coronado</strong> is a Statistics and Sport Analytics student at Rice University with a special interest in sports analytics and performance optimization.</p>
+                <p>He built this project to explore data synthesis and predictive modeling. You can follow <a href="https://github.com/davcrown" target="_blank" rel="noopener">this study and others on his GitHub profile</a>, or see his full <a href="index.html">portfolio</a>.</p>
             </div>
         </section>
 
     </main>
+
+    <section class="final-statement">
+        <div class="main-container">
+            <h2 class="contact-title">The Verdict</h2>
+            <p>The 2025&ndash;26 race showed that the synthesis of the MVP has never been more complex. The convergence of advanced metrics, durability requirements, and global talent has created a new paradigm for greatness.</p>
+            <div class="hero-actions centered">
+                <a href="projects.html" class="btn btn-accent">More Projects</a>
+                <a href="index.html#contact" class="btn btn-outline">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="main-container">&copy; 2026 David Coronado</div>
+    </footer>
 
 </body>
 </html>
