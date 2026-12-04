@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CFB Bayesian Ratings | David Coronado</title>
-    <meta name="description" content="A dynamic hierarchical Bayesian model, fit in Stan, that rates every FBS and FCS college football team each week, with offense and defense estimated separately and adjusted for opponent strength.">
+    <meta name="description" content="A dynamic hierarchical Bayesian model, fit in Stan, that rates every FBS and FCS college football team each week and simulates conference title races and the College Football Playoff.">
     <link rel="icon" href="docs/assets/favicon.svg" type="image/svg+xml">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="David Coronado">
     <meta property="og:title" content="CFB Bayesian Ratings | David Coronado">
-    <meta property="og:description" content="A dynamic hierarchical Bayesian model, fit in Stan, that rates every FBS and FCS college football team each week, with offense and defense estimated separately and adjusted for opponent strength.">
+    <meta property="og:description" content="A dynamic hierarchical Bayesian model, fit in Stan, that rates every FBS and FCS college football team each week and simulates conference title races and the College Football Playoff.">
     <meta property="og:url" content="https://davcrown.github.io/cfb-ratings.html">
     <meta property="og:image" content="https://davcrown.github.io/docs/assets/cfb/cfb-rankings.jpg">
     <meta name="twitter:card" content="summary_large_image">
@@ -27,6 +27,7 @@
                 <li><a href="projects.html">&larr; Projects</a></li>
                 <li><a href="#app">Live App</a></li>
                 <li><a href="#model">The Model</a></li>
+                <li><a href="#postseason">Postseason</a></li>
                 <li><a href="#tech">Tech &amp; Credits</a></li>
             </ul>
         </div>
@@ -36,9 +37,9 @@
         <div class="main-container">
             <span class="category-tag light">SMGT 431 &middot; Bayesian Modeling &middot; R Shiny</span>
             <h1>CFB BAYESIAN RATINGS</h1>
-            <h2>WEEKLY TEAM RATINGS FOR EVERY FBS AND FCS PROGRAM</h2>
+            <h2>WEEKLY RATINGS AND PLAYOFF ODDS FOR EVERY FBS AND FCS PROGRAM</h2>
             <p class="hero-lede">
-                A dynamic hierarchical Bayesian model that rates every FBS and FCS football team each week, with offense and defense estimated separately and adjusted for opponent strength.
+                A dynamic hierarchical Bayesian model that rates every FBS and FCS football team each week, with offense and defense estimated separately and adjusted for opponent strength, then simulates the rest of the season to give conference title and College Football Playoff odds.
             </p>
             <div class="hero-actions">
                 <a href="https://dacrown.shinyapps.io/cfb-bayes-ratings/" class="btn btn-accent" target="_blank" rel="noopener">Open Full Dashboard &#8599;</a>
@@ -55,8 +56,8 @@
                 <span class="stat-label">Weekly model fits, 2024 &ndash; 2026</span>
             </div>
             <div class="stat-card accent">
-                <span class="stat-number">6,000</span>
-                <span class="stat-label">Posterior draws per fit, across 4 chains</span>
+                <span class="stat-number">5,000</span>
+                <span class="stat-label">Simulated seasons per week for postseason odds</span>
             </div>
             <div class="stat-card">
                 <span class="stat-number">90%</span>
@@ -73,7 +74,7 @@
                 Win-loss records and polls say little about how good a team actually is, especially across conferences that rarely play each other. This model estimates each team's <strong>offense and defense separately</strong>, adjusts both for the strength of the opponents faced, and reports how uncertain each rating is.
             </p>
             <p>
-                It covers the <strong>2024 through 2026 seasons</strong> and is refit every week during the season. Each weekly fit predicts the following week's games, and the dashboard scores those picks against the real results.
+                It covers the <strong>2024 through 2026 seasons</strong> and is refit every week during the season. Each weekly fit predicts the following week's games, and the dashboard scores those picks against the real results. From the same fits, it simulates every remaining conference race and the 12-team playoff.
             </p>
         </section>
 
@@ -139,6 +140,8 @@
                     <li><strong>Strength of schedule</strong>, and raw versus opponent-adjusted comparisons.</li>
                     <li><strong>A game predictor</strong> for any matchup.</li>
                     <li><strong>Season simulations</strong> for any team, with Rice shown by default.</li>
+                    <li><strong>Postseason odds:</strong> a projected bracket, conference title odds, playoff odds, model vs. committee rankings, odds over time, and how past odds did.</li>
+                    <li><strong>Model vs. betting lines:</strong> each week's predictions compared with sportsbook spreads and moneylines.</li>
                 </ul>
             </div>
             <div class="text-explanation">
@@ -149,6 +152,50 @@
                 <p>
                     During the season, a pipeline pulls the latest results, fits the new week, and redeploys the app, so the ratings stay current without manual work.
                 </p>
+            </div>
+        </section>
+
+        <!-- POSTSEASON -->
+        <header class="stats-divider" id="postseason">
+            <div class="main-container">
+                <h2>Postseason Predictions</h2>
+            </div>
+        </header>
+
+        <section class="data-block split">
+            <div class="viz">
+                <img loading="lazy" decoding="async" src="docs/assets/cfb/cfb-postseason.jpg" width="1400" height="900" alt="The Postseason tab's projected 12-team College Football Playoff bracket for 2026 through Week 13, with Georgia at 36% to win the title">
+                <p class="caption">Projected 2026 playoff bracket after Week 13, with each team's chance to win each game.</p>
+            </div>
+            <div class="text-explanation">
+                <header class="section-header">
+                    <span class="category-tag">From Ratings to Brackets</span>
+                    <h2>Simulating the Rest of the Season</h2>
+                </header>
+                <p>
+                    Every weekly fit now feeds a postseason simulation. For each week, <strong>5,000 seasons</strong> are simulated from the model's posterior draws: the remaining conference games are played, title-game teams are chosen with each league's tiebreakers, the playoff field is selected and seeded, and the bracket is played out.
+                </p>
+                <p>
+                    Games already played use their real results, so the odds tighten as the season goes on. Once the committee releases its rankings, the field follows the committee, and the dashboard shows the model's own field beside it for comparison.
+                </p>
+            </div>
+        </section>
+
+        <section class="data-block conclusion-grid">
+            <div class="conclusion-card">
+                <div class="icon-header" style="color: var(--accent);">01</div>
+                <h3>Conference Title Races</h3>
+                <p>Title-game teams come from each league's real tiebreakers: head-to-head, common opponents, conference opponents' win percentage, then rating. The Sun Belt's division winners meet, and real matchups are used once they're set.</p>
+            </div>
+            <div class="conclusion-card">
+                <div class="icon-header" style="color: var(--nba-blue);">02</div>
+                <h3>Each Season's Playoff Rules</h3>
+                <p>The field is selected and seeded with that year's rules: byes for the top four champions in 2024, straight seeding in 2025, and automatic bids for the Power 4 champions, the top Group of 6 champion and a top-12 Notre Dame in 2026.</p>
+            </div>
+            <div class="conclusion-card">
+                <div class="icon-header">03</div>
+                <h3>Checked Against History</h3>
+                <p>Applied to 2024 and 2025, the rules reproduce both real 12-team brackets and their bye teams exactly, and the tiebreakers pick 17 of the 18 real conference title-game matchups.</p>
             </div>
         </section>
 
@@ -173,6 +220,7 @@
                 <li>ggplot2</li>
                 <li>cfbfastR</li>
                 <li>Bayesian Hierarchical Modeling</li>
+                <li>Monte Carlo Simulation</li>
             </ul>
             <p>
                 Built by David Coronado. Model specification built with Matthew Solomon. Developed from a project in SMGT 431: Advanced Sport Analytics, taught by Dr. Hua Gong. Data from <a href="https://collegefootballdata.com" target="_blank" rel="noopener">CollegeFootballData.com</a>, accessed through cfbfastR.
@@ -184,7 +232,7 @@
     <section class="final-statement">
         <div class="main-container">
             <h3 class="contact-title">Explore the Ratings</h3>
-            <p>Every FBS and FCS team, rated weekly with honest uncertainty.</p>
+            <p>Every FBS and FCS team, rated weekly with honest uncertainty, all the way to the playoff.</p>
             <div class="hero-actions centered">
                 <a href="https://dacrown.shinyapps.io/cfb-bayes-ratings/" class="btn btn-accent" target="_blank" rel="noopener">Open Full Dashboard &#8599;</a>
                 <a href="projects.html" class="btn btn-outline">More Projects</a>
