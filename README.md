@@ -17,6 +17,7 @@ Personal portfolio for David Coronado, a Statistics and Sport Analytics student 
 | `cfb-ratings.html` | CFB Bayesian Ratings dashboard |
 | `rupd-dashboard.html` | RUPD Crime Log Dashboard |
 | `nba-mvp.html` | Synthesizing the MVP study |
+| `capstone.html` | STAT 450 senior capstone: gene knowledge graph embeddings |
 
 ## How it's built
 
@@ -24,4 +25,4 @@ Plain HTML and one stylesheet (`style.css`), hosted on GitHub Pages with no buil
 
 The two Shiny dashboards are embedded with `embed.js`: each shows a screenshot until a visitor clicks to load the live app, so page views don't wake the shinyapps.io servers.
 
-Images live in `docs/assets/`, and the downloadable resume is `docs/David-Coronado-Resume.pdf`.
+Images live in `docs/assets/`, the downloadable resume is `docs/David-Coronado-Resume.pdf`, and the capstone slides and draft paper are `docs/Capstone-Slides.pdf` and `docs/Capstone-Paper-Draft.pdf`.

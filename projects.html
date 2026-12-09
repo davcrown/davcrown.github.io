@@ -38,7 +38,7 @@
         <div class="main-container">
             <span class="category-tag light">Projects</span>
             <h1>SELECTED WORK</h1>
-            <p class="hero-lede">Hackathon wins, dashboards, studies, and scouting work &mdash; from rights compliance for pro clubs to campus data ethics and the MVP race.</p>
+            <p class="hero-lede">Hackathon wins, research, dashboards, studies, and scouting work &mdash; from rights compliance for pro clubs to gene knowledge graphs, campus data ethics, and the MVP race.</p>
         </div>
     </header>
 
@@ -51,6 +51,29 @@
         </header>
 
         <section class="data-block split-reversed project-feature">
+            <a class="viz" href="capstone.html">
+                <img loading="lazy" decoding="async" src="docs/assets/capstone/fastrp-tsne.png" width="1021" height="711" alt="t-SNE projection of FastRP gene embeddings, colored by the tissue where each gene is most expressed">
+            </a>
+            <div class="text-explanation">
+                <header class="section-header">
+                    <span class="category-tag">STAT 450 &middot; Senior Capstone</span>
+                    <h2>Gene Knowledge Graph Embeddings</h2>
+                </header>
+                <p>
+                    With Baylor College of Medicine's Dr. Chad Shaw, my team of three turned Gene Ontology and GTEx data into a 93,000-node knowledge graph, learned a vector for every gene with three embedding methods, and tested them on finding the genes behind <strong>congenital diaphragmatic hernia</strong>. I built the <strong>FastRP</strong> embeddings, which reached a leave-one-out AUC of 0.920 on 31 known genes, ran the CDH evaluation for FastRP and RDF2vec, compared all three methods, and made the t-SNE visualizations.
+                </p>
+                <ul class="tag-list">
+                    <li>Knowledge Graphs</li>
+                    <li>Neo4j</li>
+                    <li>Graph Embeddings</li>
+                    <li>Python</li>
+                    <li>Genomics</li>
+                </ul>
+                <a href="capstone.html" class="btn btn-blue">See the Project &rarr;</a>
+            </div>
+        </section>
+
+        <section class="data-block split project-feature">
             <a class="viz" href="spurs2-hackathon.html">
                 <img loading="lazy" decoding="async" src="docs/assets/spurs2-hackathon.jpg" width="1680" height="1120" alt="David Coronado and a teammate working during the Spurs² Hackathon">
             </a>
@@ -74,7 +97,7 @@
             </div>
         </section>
 
-        <section class="data-block split project-feature">
+        <section class="data-block split-reversed project-feature">
             <a class="viz" href="cfb-ratings.html">
                 <img loading="lazy" decoding="async" src="docs/assets/cfb/cfb-postseason.jpg" width="1400" height="900" alt="Projected 12-team College Football Playoff bracket from the CFB Bayesian Ratings dashboard">
             </a>
@@ -97,7 +120,7 @@
             </div>
         </section>
 
-        <section class="data-block split-reversed project-feature">
+        <section class="data-block split project-feature">
             <a class="viz" href="rupd-dashboard.html">
                 <img loading="lazy" decoding="async" src="docs/assets/dashboard.jpg" width="1400" height="900" alt="Incident Map tab of the RUPD Crime Log Dashboard">
             </a>
@@ -119,7 +142,7 @@
             </div>
         </section>
 
-        <section class="data-block split project-feature">
+        <section class="data-block split-reversed project-feature">
             <a class="viz" href="nba-mvp.html">
                 <img loading="lazy" decoding="async" src="docs/assets/scatterplot.png" width="659" height="407" alt="Scatterplot of MVP winners by PPG and TS%">
             </a>

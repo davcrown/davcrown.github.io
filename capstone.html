@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gene Knowledge Graph Embeddings | David Coronado</title>
+    <meta name="description" content="STAT 450 senior capstone: a pipeline that turns Gene Ontology and GTEx data into a knowledge graph and gene embeddings, tested on ranking candidate genes for congenital diaphragmatic hernia.">
+    <link rel="icon" href="docs/assets/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="David Coronado">
+    <meta property="og:title" content="Gene Knowledge Graph Embeddings | David Coronado">
+    <meta property="og:description" content="STAT 450 senior capstone: a pipeline that turns Gene Ontology and GTEx data into a knowledge graph and gene embeddings, tested on ranking candidate genes for congenital diaphragmatic hernia.">
+    <meta property="og:url" content="https://davcrown.github.io/capstone.html">
+    <meta property="og:image" content="https://davcrown.github.io/docs/assets/capstone/fastrp-tsne.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="main-container nav-inner">
+            <span class="site-title">Senior Capstone</span>
+            <ul class="nav-links">
+                <li><a href="projects.html">&larr; Projects</a></li>
+                <li><a href="#problem">Problem</a></li>
+                <li><a href="#pipeline">Pipeline</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#contribution">My Contribution</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="galaxy-hero split portfolio-hero">
+        <div class="main-container">
+            <span class="category-tag light">STAT 450 &middot; Senior Capstone &middot; Rice University &middot; Fall 2026</span>
+            <h1>GENE KNOWLEDGE GRAPHS</h1>
+            <h2>KNOWLEDGE GRAPH EMBEDDINGS FOR GENE PRIORITIZATION IN STRUCTURAL BIRTH DEFECTS</h2>
+            <p class="hero-lede">
+                A pipeline that turns two public genomic datasets into a knowledge graph of genes, gene functions and tissues, learns a vector for every gene with three graph embedding methods, and tests whether those vectors can find the genes behind <strong>congenital diaphragmatic hernia (CDH)</strong>. Advised by Dr. Chad Shaw of Baylor College of Medicine. I built the <strong>FastRP</strong> embeddings, ran the CDH evaluation for FastRP and RDF2vec, and led the comparisons across methods.
+            </p>
+            <div class="hero-actions">
+                <a href="docs/Capstone-Slides.pdf" class="btn btn-accent" target="_blank" rel="noopener">See the Slides (PDF)</a>
+                <a href="docs/Capstone-Paper-Draft.pdf" class="btn btn-outline" target="_blank" rel="noopener">Draft Paper (PDF)</a>
+            </div>
+        </div>
+        <div class="stat-cards hero-stats">
+            <div class="stat-card">
+                <span class="stat-number">93,264</span>
+                <span class="stat-label">Nodes in the GO &amp; GTEx knowledge graph</span>
+            </div>
+            <div class="stat-card accent">
+                <span class="stat-number">6.3M</span>
+                <span class="stat-label">Gene&ndash;function and gene&ndash;tissue edges</span>
+            </div>
+            <div class="stat-card accent">
+                <span class="stat-number">3</span>
+                <span class="stat-label">Embedding methods: FastRP, RDF2vec, TransE</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">0.920</span>
+                <span class="stat-label">FastRP leave-one-out AUC on 31 known CDH genes</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <!-- PROBLEM -->
+        <header class="stats-divider" id="problem">
+            <div class="main-container">
+                <h2>The Problem</h2>
+            </div>
+        </header>
+
+        <section class="data-block split">
+            <div class="text-explanation">
+                <header class="section-header">
+                    <span class="category-tag">Structural Birth Defects</span>
+                    <h2>Which Genes Should Researchers Look at First?</h2>
+                </header>
+                <p>
+                    Structural birth defects affect about <strong>3% of infants</strong> in the United States and account for roughly <strong>20% of infant deaths</strong>. One example is congenital diaphragmatic hernia, an opening in the diaphragm that lets abdominal organs move into the chest and limits lung development.
+                </p>
+                <p>
+                    The genetic evidence is abundant but spread across many studies and databases. <strong>Gene prioritization</strong> ranks every candidate gene by how likely it is to be involved, so researchers know where to start.
+                </p>
+            </div>
+            <div class="text-explanation">
+                <header class="section-header">
+                    <span class="category-tag">Why a Graph</span>
+                    <h2>Genes Don't Act Alone</h2>
+                </header>
+                <ul class="stats-list">
+                    <li><strong>The current approach</strong> compares each candidate gene directly with genes already known to cause the defect. It can miss indirect links such as shared pathways or coexpression.</li>
+                    <li><strong>A knowledge graph</strong> connects genes through the functions and tissues they share, so two genes can be related without sharing a single feature.</li>
+                    <li><strong>Embeddings</strong> turn each gene's place in that graph into a vector that standard statistical and machine learning methods can use.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PIPELINE -->
+        <header class="stats-divider" id="pipeline">
+            <div class="main-container">
+                <h2>The Pipeline</h2>
+            </div>
+        </header>
+
+        <section class="intro-block">
+            <p>
+                The main goal was a <strong>reproducible pipeline from knowledge sources to a knowledge graph to gene embeddings</strong>, one that can be rerun as the sources are updated or pointed at other birth defects. Ranking candidate genes for CDH was the test of whether the embeddings are useful.
+            </p>
+        </section>
+
+        <section class="data-block conclusion-grid">
+            <div class="conclusion-card">
+                <div class="icon-header" style="color: var(--accent);">01</div>
+                <h3>Knowledge Sources</h3>
+                <p><strong>Gene Ontology (GO)</strong> records what each gene does: a binary matrix of 18,895 human genes by 16,008 GO terms. <strong>GTEx v11</strong> records where each gene is active: median expression (TPM) for every gene in 68 human tissues.</p>
+            </div>
+            <div class="conclusion-card">
+                <div class="icon-header" style="color: var(--nba-blue);">02</div>
+                <h3>Knowledge Graph</h3>
+                <p>Genes, GO terms and tissues become nodes in a <strong>Neo4j</strong> graph, with 16,335 genes matched across both sources. For the embeddings, only gene&ndash;tissue edges with a median TPM of at least 1 are kept, a standard cutoff for a gene being expressed, leaving 57,573 nodes and 2.3 million edges.</p>
+            </div>
+            <div class="conclusion-card">
+                <div class="icon-header">03</div>
+                <h3>Embeddings &amp; Validation</h3>
+                <p>Three methods give each gene a 128-number vector: <strong>FastRP</strong> (random projection of graph neighborhoods), <strong>RDF2vec</strong> (random walks fed to word2vec) and <strong>TransE</strong> (each relationship learned as a translation). Each is then tested on ranking known CDH genes.</p>
+            </div>
+        </section>
+
+        <section class="data-block split">
+            <div class="viz">
+                <a href="docs/assets/capstone/fbn1-graph.png" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/capstone/fbn1-graph.png" width="900" height="992" alt="Neo4j view of the gene FBN1 at the center, connected by ANNOTATED_TO edges to about 20 GO term nodes"></a>
+                <p class="caption">The CDH gene FBN1 and its GO annotations in the Neo4j graph.</p>
+            </div>
+            <div class="text-explanation">
+                <header class="section-header">
+                    <span class="category-tag">Testing on CDH</span>
+                    <h2>Leave-One-Out Validation</h2>
+                </header>
+                <p>
+                    We started from <strong>31 genes</strong> already linked to CDH. Each is hidden in turn, and every other gene is scored by its cosine similarity to the average vector of the remaining 30. A good embedding puts the hidden gene near the top of the list.
+                </p>
+                <p>
+                    The <strong>AUC</strong> is the chance that a hidden CDH gene outranks a random non-CDH gene. Two controls keep it honest: <strong>200 random sets of 31 genes</strong> show what chance looks like, and ranking genes by their number of GO annotations shows how much comes from CDH genes simply being well studied. We compared everything with the similarity-based <strong>Gene2PhenotypeR</strong> baseline, which we first reproduced on its published example.
+                </p>
+            </div>
+        </section>
+
+        <!-- RESULTS -->
+        <header class="stats-divider" id="results">
+            <div class="main-container">
+                <h2>Results</h2>
+            </div>
+        </header>
+
+        <section class="data-block split">
+            <div class="text-explanation">
+                <header class="section-header">
+                    <span class="category-tag">Leave-One-Out on 31 CDH Genes</span>
+                    <h2>All Three Methods Beat Chance</h2>
+                </header>
+                <div class="table-wrap">
+                    <table class="results-table">
+                        <thead>
+                            <tr><th scope="col">Metric</th><th scope="col">FastRP</th><th scope="col">RDF2vec</th><th scope="col">TransE</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">AUC</th><td><strong>0.920</strong></td><td>0.875</td><td>0.918</td></tr>
+                            <tr><th scope="row">Median rank</th><td>501</td><td>829</td><td><strong>470</strong></td></tr>
+                            <tr><th scope="row">CDH genes in top 100</th><td>4</td><td>4</td><td><strong>5</strong></td></tr>
+                            <tr><th scope="row">CDH genes in top 1,000</th><td>20</td><td>16</td><td><strong>22</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="caption">Each hidden gene is ranked against about 16,200 non-CDH genes. TransE used a slightly different set of genes, so the comparison is preliminary. Random 31-gene sets averaged an AUC of about 0.50, and the most-studied control 0.840.</p>
+            </div>
+            <div class="text-explanation">
+                <header class="section-header">
+                    <span class="category-tag">What It Means</span>
+                    <h2>Better Near the Top of the List</h2>
+                </header>
+                <ul class="stats-list">
+                    <li><strong>FastRP and TransE</strong> rank CDH genes about equally well overall, and both are far above every random gene set.</li>
+                    <li><strong>Against the baseline</strong>, the AUCs are close (GO score 0.929), but the embeddings put more hidden genes near the top: FastRP's median rank is 501 against 760 for the baseline's GO score.</li>
+                    <li><strong>The hardest genes</strong> are extracellular matrix genes such as FREM1 and EFEMP2. Under TransE, 8 of the 10 best-ranked CDH genes are transcription factors, and every method scores against one average vector, which leans toward them.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- MY CONTRIBUTION -->
+        <header class="stats-divider" id="contribution">
+            <div class="main-container">
+                <h2>My Contribution</h2>
+            </div>
+        </header>
+
+        <section class="story-block">
+            <header class="section-header">
+                <span class="category-tag">My Track</span>
+                <h2>FastRP, the Evaluation, and the Comparisons</h2>
+            </header>
+            <p>
+                I built the <strong>FastRP</strong> embedding method, ran the <strong>CDH leave-one-out evaluation</strong> for FastRP and RDF2vec, put together the <strong>comparisons</strong> across the three methods and against the baseline, and wrote the FastRP <strong>algorithm</strong>, which set the structure Arhan and Teressa followed for their own methods. I also produced the <strong>t-SNE visualizations</strong> and contributed heavily to the <strong>literature review</strong> that shaped which methods we chose and how we tested them.
+            </p>
+        </section>
+
+        <section class="data-block conclusion-grid four-up">
+            <div class="conclusion-card">
+                <div class="icon-header" style="color: var(--accent);">01</div>
+                <h3>FastRP Embeddings</h3>
+                <p>Built with Neo4j's Graph Data Science library, FastRP compresses each node's neighborhood into a vector through sparse random projection, with no model training, so it scales to millions of edges.</p>
+                <ul class="stats-list">
+                    <li>Expression edges weighted by log<sub>2</sub>(TPM + 1), on top of the 1 TPM cutoff.</li>
+                    <li>10% of edges held out for testing; normalization strength 0, so well-connected genes aren't penalized.</li>
+                    <li>128-dimensional vectors for 16,231 genes, 15,249 GO terms and 68 tissues.</li>
+                    <li>Predicts a gene's GO terms about <strong>170 times better than random</strong> at Hits@10. Tissue links are close to random, because the tissue vectors came out nearly identical.</li>
+                </ul>
+            </div>
+            <div class="conclusion-card">
+                <div class="icon-header" style="color: var(--nba-blue);">02</div>
+                <h3>CDH Evaluation</h3>
+                <p>Using the leave-one-out design Arhan set up, I ran the ranking for FastRP and RDF2vec along with both controls: 200 random gene sets and the most-studied-gene ranking.</p>
+                <ul class="stats-list">
+                    <li>FastRP: AUC 0.920, with 30 of 31 hidden genes in the top half.</li>
+                    <li>RDF2vec: AUC 0.875, with 27 of 31 in the top half.</li>
+                    <li>Both beat the random gene sets (empirical p = 0.005).</li>
+                </ul>
+            </div>
+            <div class="conclusion-card">
+                <div class="icon-header">03</div>
+                <h3>Comparisons</h3>
+                <p>I lined the three methods up on the same measures (AUC, median rank, and hidden genes in the top 10, 50, 100 and 1,000) and set each against the reproduced Gene2PhenotypeR baseline.</p>
+                <ul class="stats-list">
+                    <li>FastRP and TransE rank CDH genes about equally overall; TransE puts the most near the top of the list.</li>
+                    <li>FastRP's median rank of 501 beats the baseline GO score's 760, at a similar AUC.</li>
+                </ul>
+            </div>
+            <div class="conclusion-card">
+                <div class="icon-header" style="color: var(--accent);">04</div>
+                <h3>Algorithms &amp; Research</h3>
+                <p>I wrote the step-by-step algorithm for FastRP and set the structure for presenting it. Arhan and Teressa followed that structure for TransE and RDF2vec, so all three methods read the same way, from the graph to the final vectors.</p>
+                <p>Through the literature review, I traced how earlier work used graph embeddings for disease-gene ranking, which guided our choice of the three methods.</p>
+            </div>
+        </section>
+
+        <figure class="shot funnel-figure">
+            <a href="docs/assets/capstone/fastrp-loo.png" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/capstone/fastrp-loo.png" width="1600" height="592" alt="Left: histogram of leave-one-out AUCs for 200 random gene sets, centered near 0.5, with the most-studied control at 0.840 and the CDH genes at 0.920. Right: bar chart of each CDH gene's percentile when hidden, all above the 50th percentile except LRP2, with PBX1, NIPBL and TCF21 near the top."></a>
+            <figcaption>FastRP leave-one-out evaluation. Left: the CDH genes (blue) against 200 random gene sets and the most-studied control. Right: where each CDH gene ranked when it was hidden (click to enlarge)</figcaption>
+        </figure>
+
+        <figure class="shot funnel-figure">
+            <a href="docs/assets/capstone/rdf2vec-loo.png" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/capstone/rdf2vec-loo.png" width="1600" height="592" alt="Left: histogram of RDF2vec leave-one-out AUCs for random gene sets, with the most-studied control at 0.840 and the CDH genes at 0.875. Right: each CDH gene's percentile when hidden, with LRP2, DNASE2, FREM1 and EFEMP2 below the 50th percentile."></a>
+            <figcaption>The same evaluation for RDF2vec: four genes, LRP2, DNASE2, FREM1 and EFEMP2, fall below the 50th percentile (click to enlarge)</figcaption>
+        </figure>
+
+        <section class="data-block split">
+            <div class="viz">
+                <a href="docs/assets/capstone/fastrp-tsne.png" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/capstone/fastrp-tsne.png" width="1021" height="711" alt="t-SNE projection of FastRP vectors for tissue-specific genes, colored by tissue. Testis, skin, liver and brain genes form visible clusters, while other tissues are more mixed."></a>
+                <p class="caption">t-SNE of the FastRP vectors for 7,227 tissue-specific genes, colored by the tissue where each gene is most expressed.</p>
+            </div>
+            <div class="text-explanation">
+                <header class="section-header">
+                    <span class="category-tag">Seeing the Embeddings</span>
+                    <h2>t-SNE Visualizations</h2>
+                </header>
+                <p>
+                    A 128-number vector is hard to inspect, so I projected the gene vectors into two dimensions with <strong>t-SNE</strong> (perplexity 30) for each method. Coloring tissue-specific genes by where they're most expressed shows whether the graph's structure survived.
+                </p>
+                <p>
+                    For FastRP, testis, skin, liver and brain genes form clear clusters, so genes active in the same tissue end up with similar vectors even though no tissue labels were used in training.
+                </p>
+            </div>
+        </section>
+
+        <section class="text-explanation coursework-block">
+            <header class="section-header">
+                <span class="category-tag">A Team of Three</span>
+                <h2>Who Did What</h2>
+            </header>
+            <ul class="team-list three">
+                <li class="me"><strong>David Coronado</strong><span>FastRP and its algorithm write-up, CDH evaluation of FastRP and RDF2vec, method comparisons, t-SNE visualizations, literature review</span></li>
+                <li><strong>Arhan Sankhla</strong><span>CDH evaluation methodology, TransE, and the later results analysis</span></li>
+                <li><strong>Teressa Tu</strong><span>Background, building the knowledge graph pipeline, and the RDF2vec analysis</span></li>
+            </ul>
+        </section>
+
+        <section class="text-explanation coursework-block">
+            <header class="section-header">
+                <span class="category-tag">What's Next</span>
+                <h2>Limitations &amp; Future Work</h2>
+            </header>
+            <ul class="stats-list">
+                <li><strong>No GO hierarchy yet.</strong> The graph uses GO annotations but not the links between GO terms, which limits the context available, especially to path-based methods like RDF2vec.</li>
+                <li><strong>One average vector.</strong> Scoring against subgroups of CDH genes, rather than one mean, could help genes outside the transcription-factor group.</li>
+                <li><strong>More sources and defects.</strong> Adding knowledge sources and running the pipeline on other structural birth defects would test how well it generalizes.</li>
+            </ul>
+        </section>
+
+        <section class="text-explanation coursework-block">
+            <header class="section-header">
+                <span class="category-tag">Built With</span>
+                <h2>Tools &amp; Credits</h2>
+            </header>
+            <ul class="tag-list">
+                <li>Python</li>
+                <li>R</li>
+                <li>Neo4j &amp; Cypher</li>
+                <li>Neo4j Graph Data Science</li>
+                <li>FastRP</li>
+                <li>RDF2vec</li>
+                <li>TransE (PyTorch)</li>
+                <li>t-SNE</li>
+                <li>Gene Ontology</li>
+                <li>GTEx</li>
+            </ul>
+            <p>
+                Built with Arhan Sankhla and Teressa Tu for STAT 450, the Statistics Senior Capstone at Rice University. Advised by Dr. Chad Shaw (Baylor College of Medicine, Department of Molecular &amp; Human Genetics), Dr. Elizabeth McGuffey (Rice Department of Statistics) and Trey Turner (Rice Department of Statistics). The 31 CDH genes come from Callaway et al. (2018), and the baseline from Dr. Shaw's Gene2PhenotypeR.
+            </p>
+        </section>
+
+    </main>
+
+    <section class="final-statement">
+        <div class="main-container">
+            <h3 class="contact-title">See the Full Presentation</h3>
+            <p>The final slides have every result, plus the algorithms and the baseline reproduction. The paper is a working draft.</p>
+            <div class="hero-actions centered">
+                <a href="docs/Capstone-Slides.pdf" class="btn btn-accent" target="_blank" rel="noopener">Slides (PDF)</a>
+                <a href="docs/Capstone-Paper-Draft.pdf" class="btn btn-outline" target="_blank" rel="noopener">Draft Paper (PDF)</a>
+                <a href="projects.html" class="btn btn-outline">More Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="main-container">&copy; 2026 David Coronado</div>
+    </footer>
+
+</body>
+</html>
