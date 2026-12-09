@@ -139,6 +139,11 @@ a:hover {
     border-bottom: 2px solid var(--accent);
 }
 
+/* Let grid children shrink, so wide content (like a table) scrolls inside its box instead of widening the page */
+.data-block > * {
+    min-width: 0;
+}
+
 .data-block p {
     margin-bottom: 1rem;
 }

@@ -167,17 +167,17 @@
                 <div class="table-wrap">
                     <table class="results-table">
                         <thead>
-                            <tr><th scope="col">Metric</th><th scope="col">FastRP</th><th scope="col">RDF2vec</th><th scope="col">TransE</th></tr>
+                            <tr><th scope="col">Metric</th><th scope="col">FastRP</th><th scope="col">RDF2vec</th><th scope="col">TransE</th><th scope="col">GO baseline</th></tr>
                         </thead>
                         <tbody>
-                            <tr><th scope="row">AUC</th><td><strong>0.920</strong></td><td>0.875</td><td>0.918</td></tr>
-                            <tr><th scope="row">Median rank</th><td>501</td><td>829</td><td><strong>470</strong></td></tr>
-                            <tr><th scope="row">CDH genes in top 100</th><td>4</td><td>4</td><td><strong>5</strong></td></tr>
-                            <tr><th scope="row">CDH genes in top 1,000</th><td>20</td><td>16</td><td><strong>22</strong></td></tr>
+                            <tr><th scope="row">AUC</th><td>0.920</td><td>0.875</td><td>0.918</td><td><strong>0.929</strong></td></tr>
+                            <tr><th scope="row">Median rank</th><td>501</td><td>829</td><td><strong>470</strong></td><td>760</td></tr>
+                            <tr><th scope="row">CDH genes in top 100</th><td>4</td><td>4</td><td><strong>5</strong></td><td>2</td></tr>
+                            <tr><th scope="row">CDH genes in top 1,000</th><td>20</td><td>16</td><td><strong>22</strong></td><td>&mdash;</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p class="caption">Each hidden gene is ranked against about 16,200 non-CDH genes. TransE used a slightly different set of genes, so the comparison is preliminary. Random 31-gene sets averaged an AUC of about 0.50, and the most-studied control 0.840.</p>
+                <p class="caption">Bold marks the best value in each row. The GO baseline is the reproduced Gene2PhenotypeR GO score. Each hidden gene is ranked against about 16,200 non-CDH genes. TransE used a slightly different set of genes, so the comparison is preliminary. Random 31-gene sets averaged an AUC of about 0.50, and the most-studied control 0.840.</p>
             </div>
             <div class="text-explanation">
                 <header class="section-header">
@@ -260,7 +260,7 @@
 
         <section class="data-block split">
             <div class="viz">
-                <a href="docs/assets/capstone/fastrp-tsne.png" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/capstone/fastrp-tsne.png" width="1021" height="711" alt="t-SNE projection of FastRP vectors for tissue-specific genes, colored by tissue. Testis, skin, liver and brain genes form visible clusters, while other tissues are more mixed."></a>
+                <a href="docs/assets/capstone/fastrp-tsne.png" target="_blank" rel="noopener" class="shot-link"><img loading="lazy" decoding="async" src="docs/assets/capstone/fastrp-tsne.webp" width="1021" height="711" alt="t-SNE projection of FastRP vectors for tissue-specific genes, colored by tissue. Testis, skin, liver and brain genes form visible clusters, while other tissues are more mixed."></a>
                 <p class="caption">t-SNE of the FastRP vectors for 7,227 tissue-specific genes, colored by the tissue where each gene is most expressed.</p>
             </div>
             <div class="text-explanation">
