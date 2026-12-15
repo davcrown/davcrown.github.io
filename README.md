@@ -25,4 +25,4 @@ Plain HTML and one stylesheet (`style.css`), hosted on GitHub Pages with no buil
 
 The two Shiny dashboards are embedded with `embed.js`: each shows a screenshot until a visitor clicks to load the live app, so page views don't wake the shinyapps.io servers.
 
-Images live in `docs/assets/`, the downloadable resume is `docs/David-Coronado-Resume.pdf`, and the capstone slides and draft paper are `docs/Capstone-Slides.pdf` and `docs/Capstone-Paper-Draft.pdf`.
+Images live in `docs/assets/`, the downloadable resume is `docs/David-Coronado-Resume.pdf`, and the capstone slides and final paper are `docs/Capstone-Slides.pdf` and `docs/Capstone-Final-Paper.pdf`.
