@@ -33,7 +33,7 @@
         </div>
     </nav>
 
-    <header class="galaxy-hero split portfolio-hero">
+    <header class="hero">
         <div class="main-container">
             <span class="category-tag light">STAT 450 &middot; Senior Capstone &middot; Rice University &middot; Fall 2026</span>
             <h1>GENE KNOWLEDGE GRAPHS</h1>
@@ -116,12 +116,12 @@
 
         <section class="data-block conclusion-grid">
             <div class="conclusion-card">
-                <div class="icon-header" style="color: var(--accent);">01</div>
+                <div class="icon-header accent">01</div>
                 <h3>Knowledge Sources</h3>
                 <p><strong>Gene Ontology (GO)</strong> records what each gene does: a binary matrix of 18,895 human genes by 16,008 GO terms. <strong>GTEx v11</strong> records where each gene is active: median expression (TPM) for every gene in 68 human tissues.</p>
             </div>
             <div class="conclusion-card">
-                <div class="icon-header" style="color: var(--nba-blue);">02</div>
+                <div class="icon-header blue">02</div>
                 <h3>Knowledge Graph</h3>
                 <p>Genes, GO terms and tissues become nodes in a <strong>Neo4j</strong> graph, with 16,335 genes matched across both sources. For the embeddings, only gene&ndash;tissue edges with a median TPM of at least 1 are kept, a standard cutoff for a gene being expressed, leaving 57,573 nodes and 2.3 million edges.</p>
             </div>
@@ -211,7 +211,7 @@
 
         <section class="data-block conclusion-grid four-up">
             <div class="conclusion-card">
-                <div class="icon-header" style="color: var(--accent);">01</div>
+                <div class="icon-header accent">01</div>
                 <h3>FastRP Embeddings</h3>
                 <p>Built with Neo4j's Graph Data Science library, FastRP compresses each node's neighborhood into a vector through sparse random projection, with no model training, so it scales to millions of edges.</p>
                 <ul class="stats-list">
@@ -222,7 +222,7 @@
                 </ul>
             </div>
             <div class="conclusion-card">
-                <div class="icon-header" style="color: var(--nba-blue);">02</div>
+                <div class="icon-header blue">02</div>
                 <h3>CDH Evaluation</h3>
                 <p>Using the leave-one-out design Arhan set up, I ran the ranking for FastRP and RDF2Vec along with both controls: 200 random gene sets and the most-studied-gene ranking.</p>
                 <ul class="stats-list">
@@ -241,7 +241,7 @@
                 </ul>
             </div>
             <div class="conclusion-card">
-                <div class="icon-header" style="color: var(--accent);">04</div>
+                <div class="icon-header accent">04</div>
                 <h3>Algorithms &amp; Research</h3>
                 <p>I wrote the step-by-step algorithm for FastRP and set the structure for presenting it. Arhan and Teressa followed that structure for TransE and RDF2Vec, so all three methods read the same way, from the graph to the final vectors.</p>
                 <p>Through the literature review, I traced how earlier work used graph embeddings for disease-gene ranking, which guided our choice of the three methods.</p>

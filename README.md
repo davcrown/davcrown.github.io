@@ -21,7 +21,7 @@ Personal portfolio for David Coronado, a Statistics and Sport Analytics student 
 
 ## How it's built
 
-Plain HTML and one stylesheet (`style.css`), hosted on GitHub Pages with no build step. The site accent color is the `--accent` variable at the top of `style.css`.
+Plain HTML and one stylesheet (`style.css`), hosted on GitHub Pages with no build step. The stylesheet starts with a table of contents and the design tokens: site colors, fonts and shadows are set once in `:root`, including the accent color, `--accent`. Keep the responsive rules in the last section, so they override the rest.
 
 The two Shiny dashboards are embedded with `embed.js`: each shows a screenshot until a visitor clicks to load the live app, so page views don't wake the shinyapps.io servers.
 

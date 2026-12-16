@@ -33,7 +33,7 @@
         </div>
     </nav>
 
-    <header class="galaxy-hero split portfolio-hero">
+    <header class="hero">
         <div class="main-container">
             <span class="category-tag light">SMGT 431 &middot; Bayesian Modeling &middot; R Shiny</span>
             <h1>CFB BAYESIAN RATINGS</h1>
@@ -89,7 +89,7 @@
             <p class="embed-actions">
                 <a href="https://dacrown.shinyapps.io/cfb-bayes-ratings/" target="_blank" rel="noopener">Open full dashboard &#8599;</a>
             </p>
-            <div class="app-frame lazy-embed" id="cfb-embed" data-src="https://dacrown.shinyapps.io/cfb-bayes-ratings/" data-title="CFB Bayesian Ratings dashboard">
+            <div class="lazy-embed" id="cfb-embed" data-src="https://dacrown.shinyapps.io/cfb-bayes-ratings/" data-title="CFB Bayesian Ratings dashboard">
                 <div class="embed-preview">
                     <img src="docs/assets/cfb/cfb-rankings.jpg" alt="The Rankings tab of the CFB Bayesian Ratings dashboard, with Georgia ranked first and 90% credible intervals for each team" width="1400" height="900">
                     <div class="embed-overlay">
@@ -113,12 +113,12 @@
 
         <section class="data-block conclusion-grid">
             <div class="conclusion-card">
-                <div class="icon-header" style="color: var(--accent);">01</div>
+                <div class="icon-header accent">01</div>
                 <h3>A Three-Level Hierarchy</h3>
                 <p>Teams sit inside conferences, and conferences inside tiers: Power 4, Group of 6, and FCS. Each team's strength follows a weekly random walk, so ratings can change as a season goes on.</p>
             </div>
             <div class="conclusion-card">
-                <div class="icon-header" style="color: var(--nba-blue);">02</div>
+                <div class="icon-header blue">02</div>
                 <h3>Scores, Not Just Wins</h3>
                 <p>A bivariate-normal model of both teams' scores, with a home-field advantage estimated for each team, fit in Stan with 4 chains and 6,000 draws per fit.</p>
             </div>
@@ -183,12 +183,12 @@
 
         <section class="data-block conclusion-grid">
             <div class="conclusion-card">
-                <div class="icon-header" style="color: var(--accent);">01</div>
+                <div class="icon-header accent">01</div>
                 <h3>Conference Title Races</h3>
                 <p>Title-game teams come from each league's real tiebreakers: head-to-head, common opponents, conference opponents' win percentage, then rating. The Sun Belt's division winners meet, and real matchups are used once they're set.</p>
             </div>
             <div class="conclusion-card">
-                <div class="icon-header" style="color: var(--nba-blue);">02</div>
+                <div class="icon-header blue">02</div>
                 <h3>Each Season's Playoff Rules</h3>
                 <p>The field is selected and seeded with that year's rules: byes for the top four champions in 2024, straight seeding in 2025, and automatic bids for the Power 4 champions, the top Group of 6 champion and a top-12 Notre Dame in 2026.</p>
             </div>
