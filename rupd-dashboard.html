@@ -49,14 +49,14 @@
         <div class="stat-cards hero-stats">
             <div class="stat-card">
                 <span class="stat-number">32</span>
-                <span class="stat-label">Semesters incl. summers, Spring 2015 &ndash; Fall 2026</span>
+                <span class="stat-label">Semesters with data, incl. summers, 2015 &ndash; 2026</span>
             </div>
             <div class="stat-card accent">
-                <span class="stat-number">3,167</span>
+                <span class="stat-number">3,200+</span>
                 <span class="stat-label">Cases from the RUPD daily crime log</span>
             </div>
             <div class="stat-card accent">
-                <span class="stat-number">3,450</span>
+                <span class="stat-number">3,400+</span>
                 <span class="stat-label">Individual charges</span>
             </div>
             <div class="stat-card">
@@ -74,7 +74,7 @@
                 The Rice University Police Department publishes a daily crime log, as required by the <strong>Jeanne Clery Disclosure of Campus Security Policy and Campus Crime Statistics Act</strong>. The log is public, but as a raw table it is hard to read. This dashboard turns it into something students can explore, so they know what is happening on campus. I was surprised myself by the variety of charges and how often they appear.
             </p>
             <p>
-                The data now spans <strong>32 semesters, summers included, from Spring 2015 to Fall 2026</strong>: <strong>3,167 cases</strong> and <strong>3,450 charges</strong>. The live <a href="https://rupdadmin.rice.edu/crimelog/unskinned/" target="_blank" rel="noopener">RUPD log</a> only shows recent entries, so older semesters were recovered from <strong>Internet Archive</strong> copies of the page, and the app reports how much of each semester those copies cover.
+                The data covers <strong>32 semesters, summers included, between Spring 2015 and Fall 2026</strong>: more than <strong>3,200 cases</strong> and <strong>3,400 charges</strong>, with new ones added every week. The live <a href="https://rupdadmin.rice.edu/crimelog/unskinned/" target="_blank" rel="noopener">RUPD log</a> only shows about the last two months, so older semesters were recovered from <strong>Internet Archive</strong> copies of the page. Some gaps remain, including all of 2016, and the app reports how much of each semester is covered.
             </p>
         </section>
 
@@ -91,7 +91,7 @@
             </p>
             <div class="lazy-embed" data-src="https://dacrown.shinyapps.io/ethicsdashboard/" data-title="RUPD Crime Log Dashboard">
                 <div class="embed-preview">
-                    <img src="docs/assets/dashboard.jpg" alt="The Incident Map tab of the RUPD Crime Log Dashboard, with filters and incidents grouped by location" width="1400" height="900">
+                    <img src="docs/assets/dashboard.jpg" alt="The Overview tab of the RUPD Crime Log Dashboard for all semesters, with headline numbers and bar charts of charges by type and by place" width="1400" height="900">
                     <div class="embed-overlay">
                         <button type="button" class="btn btn-accent embed-launch">Launch interactive dashboard</button>
                         <a href="https://dacrown.shinyapps.io/ethicsdashboard/" class="btn btn-accent embed-open" target="_blank" rel="noopener">Open full dashboard &#8599;</a>
@@ -100,7 +100,7 @@
                 <div class="embed-loading" hidden>Loading dashboard&hellip; the server may take a moment to wake up.</div>
             </div>
             <p class="caption">
-                Hosted on shinyapps.io. The app is built for desktop screens, so on a phone it opens in a new tab. On a first visit the server can take a little while to wake up.
+                Hosted on shinyapps.io. On a phone it opens in a new tab, with a layout made for small screens. On a first visit the server can take a little while to wake up.
             </p>
         </section>
 
@@ -111,7 +111,44 @@
             </div>
         </header>
 
+        <section class="data-block conclusion-grid feature-grid">
+            <div class="conclusion-card">
+                <div class="icon-header accent">01</div>
+                <h3>Overview</h3>
+                <p>Headline numbers, the change from the same season last year, charges by type and by place, and case outcomes with a plain explanation of what each one means.</p>
+            </div>
+            <div class="conclusion-card">
+                <div class="icon-header blue">02</div>
+                <h3>Map</h3>
+                <p>One circle per place, colored by location group and sized by count. Click a circle for its most common charges. A grid below shows which kinds of charge happen where.</p>
+            </div>
+            <div class="conclusion-card">
+                <div class="icon-header">03</div>
+                <h3>Trends</h3>
+                <p>Charges by week or month and by hour of day, with the busiest 3-hour window named, plus every semester since 2015 and a side-by-side comparison of up to 4.</p>
+            </div>
+            <div class="conclusion-card">
+                <div class="icon-header accent">04</div>
+                <h3>About</h3>
+                <p>The dashboard's purpose, its ethics and limitations, how much of each semester is covered, and links to all 91 archived copies.</p>
+            </div>
+            <div class="conclusion-card">
+                <div class="icon-header blue">05</div>
+                <h3>Totals Only</h3>
+                <p>The dashboard shows patterns, not people. There is no list or search of cases, and any count below 5 appears only as &ldquo;fewer than 5.&rdquo;</p>
+            </div>
+            <div class="conclusion-card">
+                <div class="icon-header">06</div>
+                <h3>Phones &amp; Accessibility</h3>
+                <p>On phones, filters start folded and labels are shortened. Every chart has a text version for screen readers, and the map works from the keyboard.</p>
+            </div>
+        </section>
+
         <section class="data-block split">
+            <div class="viz">
+                <img loading="lazy" decoding="async" src="docs/assets/rupd/rupd-map.jpg" width="1020" height="673" alt="The dashboard's map of the Rice campus, with one circle per building, lot or road, colored by location group and sized by number of charges. The largest circles are residential colleges and parking lots.">
+                <p class="caption">The Map tab, showing charges from every semester.</p>
+            </div>
             <div class="text-explanation">
                 <header class="section-header">
                     <span class="category-tag">One Sidebar, Every Tab</span>
@@ -119,62 +156,28 @@
                 </header>
                 <ul class="stats-list">
                     <li><strong>Semester:</strong> pick one of the 32 semesters, or all of them.</li>
-                    <li><strong>Detail level:</strong> show charts by broad groups or by individual charges and locations.</li>
-                    <li><strong>Filters:</strong> location category, 10 location groups, 12 charge groups, or individual charge types.</li>
-                    <li><strong>Reset &amp; summary:</strong> one button clears everything, and a live summary says exactly what's on screen.</li>
+                    <li><strong>Broad groups:</strong> 10 groups of locations and 12 groups of charges. Individual charge types aren't shown.</li>
+                    <li><strong>Split reports:</strong> count every case as the log does, or each split report once.</li>
+                    <li><strong>Reset &amp; summary:</strong> one button restores the filters, and a live summary says exactly what's on screen.</li>
                 </ul>
+            </div>
+        </section>
+
+        <section class="data-block split-reversed">
+            <div class="viz">
+                <img loading="lazy" decoding="async" src="docs/assets/rupd/rupd-trends.jpg" width="1020" height="370" alt="Line chart of charges per covered week from 2015 to 2026, with separate lines for spring, summer and fall. There is no data for 2016, rates dip in 2020, and Fall 2023 is the highest point at about 12 a week.">
+                <p class="caption">Charges per covered week, by season. Hollow points have less than half their days covered.</p>
             </div>
             <div class="text-explanation">
                 <header class="section-header">
                     <span class="category-tag">Fair Comparisons</span>
-                    <h2>Per-Covered-Week Rates</h2>
+                    <h2>Counting Carefully</h2>
                 </header>
-                <p>
-                    Semesters differ in length, and archived copies don't capture every week of older semesters. Comparisons therefore use <strong>charges per covered week</strong> instead of raw totals, so a semester doesn't look safer or more dangerous just because more or less of it was recorded.
-                </p>
-            </div>
-        </section>
-
-        <section class="data-block conclusion-grid feature-grid four-up">
-            <div class="conclusion-card">
-                <div class="icon-header accent">01</div>
-                <h3>Incident Map</h3>
-                <p>Opens on campus, with circles colored by location group and sized by count. Click a circle to see its charge breakdown.</p>
-            </div>
-            <div class="conclusion-card">
-                <div class="icon-header blue">02</div>
-                <h3>Charge &amp; Location Analysis</h3>
-                <p>Charges by location and by type, plus a grid showing which kinds of charge happen where.</p>
-            </div>
-            <div class="conclusion-card">
-                <div class="icon-header">03</div>
-                <h3>Temporal Trends</h3>
-                <p>Charges by hour of day, by time reported or time occurred, with the busiest 3-hour window named, and charges per week or month.</p>
-            </div>
-            <div class="conclusion-card">
-                <div class="icon-header accent">04</div>
-                <h3>Semester Comparison</h3>
-                <p>Charges per covered week across all semesters, and a side-by-side comparison of up to 4 semesters.</p>
-            </div>
-            <div class="conclusion-card">
-                <div class="icon-header blue">05</div>
-                <h3>Incident Table</h3>
-                <p>One searchable, sortable row per case.</p>
-            </div>
-            <div class="conclusion-card">
-                <div class="icon-header">06</div>
-                <h3>Case Outcomes</h3>
-                <p>Cleaned RUPD dispositions, shown as 9 broad outcomes or 15 detailed ones.</p>
-            </div>
-            <div class="conclusion-card">
-                <div class="icon-header accent">07</div>
-                <h3>About</h3>
-                <p>The dashboard's purpose, along with its data ethics and limitations.</p>
-            </div>
-            <div class="conclusion-card">
-                <div class="icon-header blue">08</div>
-                <h3>Sources</h3>
-                <p>Every data source, links to all 91 archived copies, and how much of each semester is covered.</p>
+                <ul class="stats-list">
+                    <li><strong>Rates, not totals:</strong> semesters differ in length and coverage, so they're compared by charges per covered week.</li>
+                    <li><strong>Like with like:</strong> springs are compared with springs, so the summer dip isn't mistaken for a trend.</li>
+                    <li><strong>Split reports:</strong> RUPD sometimes files one report as several cases. The app marks the bars this affects most and can count each report once.</li>
+                </ul>
             </div>
         </section>
 
@@ -204,10 +207,14 @@
                     <h2>Privacy &amp; Fairness</h2>
                 </header>
                 <ul class="stats-list">
-                    <li><strong>Jittered locations:</strong> on-campus points are offset on the map, so it can't pinpoint exactly where an incident happened or brand specific spots as places to avoid.</li>
+                    <li><strong>No case-level information:</strong> the app has no incident table, no case search, and only broad charge groups.</li>
+                    <li><strong>Sensitive charges:</strong> sexual offenses, harassment, stalking and hate charges are counted only in campus-wide totals, never by place, week, time of day or outcome.</li>
+                    <li><strong>Small counts:</strong> anything from 1 to 4 reads &ldquo;fewer than 5,&rdquo; and selections that small aren't shown at all.</li>
+                    <li><strong>Places, not pinpoints:</strong> the map shows one circle per building, lot or road, never the spot where a single incident happened.</li>
                     <li><strong>Time reported by default:</strong> it was more complete than the start-time field, didn't differ much from it, and adds a layer of anonymity about the exact situation.</li>
                     <li><strong>Narrow windows only:</strong> &ldquo;time occurred&rdquo; is used only when RUPD's window is 2 hours or less.</li>
-                    <li><strong>Small-sample warnings:</strong> the app says when there are too few records to draw conclusions.</li>
+                    <li><strong>Small-sample warnings:</strong> the app says when there are too few records to compare or to trust a pattern.</li>
+                    <li><strong>No safety rankings:</strong> the app explains that places where more people live or work have more reports, so counts don't show how safe a place is.</li>
                 </ul>
             </div>
         </section>
@@ -220,13 +227,13 @@
             </div>
             <div class="conclusion-card">
                 <div class="icon-header blue">02</div>
-                <h3>Location Accuracy</h3>
-                <p>Coordinates were built from Gemini, OpenStreetMap, and Rice campus maps. Many locations have no street address, so some points are inaccurate &mdash; and the app says so openly.</p>
+                <h3>Location Data</h3>
+                <p>Map coordinates are the centers of buildings and lots from OpenStreetMap. Charges off campus, at an unknown location, or without coordinates stay off the map, and the app says so.</p>
             </div>
             <div class="conclusion-card">
                 <div class="icon-header">03</div>
                 <h3>Transparency In-App</h3>
-                <p>Dedicated About and Sources tabs explain the purpose, how time is approximated, and what the data can't tell you, and they show how complete each semester's archived record is, so gaps are never hidden.</p>
+                <p>The About tab explains the purpose, how time is approximated, and what the data can't tell you, and shows how complete each semester's record is, so gaps are never hidden.</p>
             </div>
         </section>
 
@@ -241,21 +248,22 @@
             <div class="text-explanation">
                 <header class="section-header">
                     <span class="category-tag">Recovering History</span>
-                    <h2>Twelve Years from the Archive</h2>
+                    <h2>Back to 2015 from the Archive</h2>
                 </header>
                 <p>
-                    The first version covered only two semesters, because the live log shows only recent entries. Older semesters were rebuilt from <strong>91 Internet Archive copies</strong> of the RUPD log, taking the dashboard back to <strong>Spring 2015</strong>. Archived copies don't capture every day, so the Sources tab reports each semester's coverage rather than treating the record as complete.
+                    The first version covered only two semesters, because the live log shows only recent entries. Older semesters were rebuilt from <strong>91 Internet Archive copies</strong> of the RUPD log, taking the dashboard back to <strong>Spring 2015</strong>. Archived copies don't capture every day, and none cover 2016, so the About tab reports each semester's coverage rather than treating the record as complete.
                 </p>
             </div>
             <div class="text-explanation">
                 <header class="section-header">
                     <span class="category-tag">Keeping It Current</span>
-                    <h2><code>update_data.R</code></h2>
+                    <h2>A Weekly Python Pipeline</h2>
                 </header>
                 <ul class="stats-list">
-                    <li><strong>Scrapes the live log</strong> to add new cases as RUPD posts them.</li>
-                    <li><strong>Backfills from the Internet Archive</strong> to fill in older semesters.</li>
-                    <li><strong>Flags new names:</strong> when the app starts, it flags any charge or location name that doesn't fit a group yet, so it gets categorized instead of being silently dropped.</li>
+                    <li><strong>Runs every Monday:</strong> a scheduled script, <code>update_data.py</code>, scrapes the live log and redeploys the app.</li>
+                    <li><strong>Keeps a permanent record:</strong> every charge goes into a SQLite database that logs any later change, such as a case going from open to closed. It isn't published with the app.</li>
+                    <li><strong>Fails safely:</strong> if the log is down or its layout changes, nothing is overwritten. Automated tests cover this and other failure cases.</li>
+                    <li><strong>Flags new names:</strong> any charge or location that doesn't fit a group yet is reported when the app starts.</li>
                 </ul>
             </div>
         </section>

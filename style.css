@@ -1056,18 +1056,14 @@ a:hover {
     background: var(--accent);
 }
 
-.conclusion-card code {
+.conclusion-card code,
+.text-explanation code {
     font-family: var(--font-code);
     font-size: 0.85em;
     background: var(--blue-tint);
     color: var(--blue);
     padding: 1px 5px;
     border-radius: 2px;
-}
-
-.section-header h2 code {
-    font-family: var(--font-code);
-    font-size: 0.9em;
 }
 
 .gate-visual {
@@ -1262,7 +1258,7 @@ a:hover {
     }
 }
 
-/* Phones: the dashboards need a desktop width, so show the preview and a link instead */
+/* Phones: the dashboards need the full screen, so show the preview and a link instead */
 @media (max-width: 767px) {
     .lazy-embed iframe,
     .lazy-embed .embed-loading,
